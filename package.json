@@ -1,0 +1,121 @@
+{
+  "name": "rezero-completionist-tracker",
+  "version": "1.0.0",
+  "description": "Comprehensive chapter-by-chapter tracker, interactive codex, and reading progress studio for Re:Zero Arcs 1 through 10, EX volumes, and IF routes.",
+  "license": "MIT",
+  "author": "Re:Zero Completionist Tracker Contributors",
+  "keywords": [
+    "rezero",
+    "tracker",
+    "codex",
+    "electron",
+    "react",
+    "vite",
+    "offline",
+    "windows"
+  ],
+  "type": "module",
+  "main": "electron/main.cjs",
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "files": [
+    "dist",
+    "electron",
+    "src",
+    "index.html",
+    "tsconfig.json",
+    "vite.config.ts",
+    "README.md"
+  ],
+  "scripts": {
+    "dev": "node ./node_modules/vite/bin/vite.js --port=3000 --host=0.0.0.0",
+    "start": "node ./node_modules/vite/bin/vite.js --port=3000 --host=0.0.0.0",
+    "build": "node ./node_modules/vite/bin/vite.js build",
+    "preview": "node ./node_modules/vite/bin/vite.js preview --port=3000 --host=0.0.0.0",
+    "serve": "node ./node_modules/vite/bin/vite.js preview --port=3000 --host=0.0.0.0",
+    "electron": "npm run build && node ./node_modules/electron/cli.js .",
+    "electron:only": "node ./node_modules/electron/cli.js .",
+    "build:exe": "npm run build && node ./node_modules/electron-builder/cli.js --win",
+    "build:win": "npm run build && node ./node_modules/electron-builder/cli.js --win",
+    "build:win:portable": "npm run build && node ./node_modules/electron-builder/cli.js --win portable",
+    "build:win:nsis": "npm run build && node ./node_modules/electron-builder/cli.js --win nsis",
+    "pack:win": "npm run build && node ./node_modules/electron-builder/cli.js --win --dir",
+    "build:all": "npm run build && node ./node_modules/electron-builder/cli.js -mwl",
+    "clean": "rm -rf dist release server.js",
+    "lint": "node ./node_modules/typescript/bin/tsc --noEmit",
+    "typecheck": "node ./node_modules/typescript/bin/tsc --noEmit",
+    "prepack": "npm run build"
+  },
+  "build": {
+    "appId": "com.rezero.completionisttracker",
+    "productName": "ReZero Completionist Tracker",
+    "artifactName": "${productName}-Setup-${version}.${ext}",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "icon.ico",
+      "build/icon.ico"
+    ],
+    "win": {
+      "icon": "icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "ReZero Completionist Tracker"
+    },
+    "portable": {
+      "artifactName": "${productName}-Portable-${version}.${ext}"
+    },
+    "mac": {
+      "target": ["dmg"]
+    },
+    "linux": {
+      "target": ["AppImage"]
+    }
+  },
+  "dependencies": {
+    "@google/genai": "^2.4.0",
+    "@tailwindcss/vite": "^4.3.3",
+    "@vitejs/plugin-react": "^6.1.1",
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2",
+    "html2canvas": "^1.4.1",
+    "lucide-react": "^0.546.0",
+    "motion": "^12.23.24",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "vite": "^8.3.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/html2canvas": "^1.0.0",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "autoprefixer": "^10.4.21",
+    "electron": "^44.5.0",
+    "electron-builder": "^26.15.3",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.21.0",
+    "typescript": "^7.0.2"
+  }
+}
